@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Secret Letter 💌</title>
+  <style>
+    body {
+      background: linear-gradient(to right, #fff0f5, #ffe4e1);
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      padding: 40px;
+    }
+
+    h1 {
+      color: #d81b60;
+    }
+
+    .scoreboard {
+      font-size: 1.2rem;
+      margin: 20px 0;
+    }
+
+    .choices button {
+      padding: 15px 25px;
+      margin: 10px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 8px;
+      background-color: #f06292;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .choices button:hover {
+      background-color: #ec407a;
+    }
+
+    .result {
+      font-size: 1.2rem;
+      margin-top: 20px;
+      color: #444;
+    }
+
+    .login-box {
+      display: none;
+      margin-top: 30px;
+    }
+
+    input[type="password"] {
+      padding: 10px;
+      font-size: 1rem;
+      width: 200px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    .login-box button {
+      padding: 10px 20px;
+      font-size: 1rem;
+      background-color: #ab47bc;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      margin-left: 10px;
+      cursor: pointer;
+    }
+
+    .letter {
+      display: none;
+      margin-top: 30px;
+      padding: 20px;
+      background-color: white;
+      border-radius: 10px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      text-align: left;
+      /*white-space: pre-wrap;*/
+      color: #333;
+      animation: fadeIn 1s ease-in;
+    }
+
+    .signature {
+      margin-top: 30px;
+      text-align: right;
+      font-style: italic;
+    }
+
+    .letter img {
+      margin-top: 0px;
+      max-width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 6px 16px rgb(0, 0, 0);
+    }
+
+    #happy{
+      margin-top: 20px;
+      margin-left: 80px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎮 Stone – Paper – Scissors</h1>
+    <p>Win 5 times to unlock a special secret 💌</p>
+
+    <div class="scoreboard">
+      Alagi: <span id="playerScore">0</span> |
+      Balaji: <span id="computerScore">0</span>
+    </div>
+
+    <div class="choices" id="choices">
+      <button onclick="play('stone')">🪨 Stone</button>
+      <button onclick="play('paper')">📄 Paper</button>
+      <button onclick="play('scissors')">✂️ Scissors</button>
+    </div>
+
+    <div class="result" id="resultText"></div>
+
+    <!-- Hidden login box -->
+    <div class="login-box" id="loginBox">
+      <h2>🔒 Enter the Secret Password</h2>
+      <input type="password" id="password" placeholder="Enter password">
+      <button onclick="verifyLogin()">Unlock</button>
+      <p id="loginMessage" style="color: red; margin-top: 10px;"></p>
+    </div>
+
+    <!-- Hidden letter -->
+    <div class="letter" id="loveLetter">
+      <p>My Dear Alagi,</p>
+      <p>
+        Hey eppadiyo game la win pannitiya kutty pisasu inga paru ennaku neetha intha clg kadaicha first and best girlfriend seriya keep it in mind seriya summa summa nee ennoda class mate mathum tha nu sollatha seriya eruma.....
+      </p>
+      <p>
+        <b>Thanks</b> ethuku thanks nu pakuriya antha incident ku aporoo unnala tha na thunguna and nee ennoda painkiller theriyuma nee pannuratha pakum pothu nalla irukum nee long ah kammal pota sema cute ah irupa and unnoda kannum nalla irukum but nee aluntha nalla vae irukathu so ennakaga ala eppovumae life la happy ah irunga alagi.....
+      </p>
+      <p>
+        hey ennaku unmela kovam iruku nee ippola enkuda time spend pannurathae illa theriyuma oru kalathula nee enkitta avolo close ah happy ah pesuva ippo la nee enkitta pesura time ah kammi aiyuruchu ennaku unkuda life long irukanum nu asai but athu nadakathu nu ennaku nallavae atleast irukura last oru 6 month achum unkuda neraya memory ah create pannanum nu asai paduran and na life layae maraka mattan clg na ennaku first neyabakam varathu nee tha sami ennaku 60 or 70 age kuda na kanna mudi yosicha oru happy and beatiful memories ah kudutha va pa nee so unnaku rmba rmba rmba <b>Thanks....</b> 
+      </p>
+      <p>
+        Oru request unnaku ethachi enmela kovam na solliru seriya ennaku ini irukura unkuda spend pannanum asaiya iruku and unna mari oru ponnu ennaku frnd ah kadaichathuku na kuduthu vaichu irukanum rene...... 
+      </p>
+      <p>
+        <b>Unnaku enmela kovam iruku nu ennaku theriyum na unnaku ennoda past ah kandipa sollura unkitta mathum illa namma gang member ellarukum solluran but na place agura varikum wait pannu <i>I hope na kandipa ippo vara company la place aiyuruvan na aporoo unkitta ellamae theliva solluran seriya</i></b>
+      </p>
+      <p>
+        <i>Your are the best part in my life rene unna na eppovumae maraka mattan marakavum mudiyathu and you are my favour girl in this clg alagi.... </i>
+      </p>
+      <p>
+        <b><i>Last but not least na unkitta unna pathi aporoo enna pathi neraya solla vendiyathu iruku na athu ellamae ena place agura aniki evening ellamae onnu vida ma solluvan sami</i></b> 
+      </p>
+      <p>
+        <b>
+          Enna ennoda past life kuda nambunathu illa ana nee ennaku programming theriyum nu enna nambura and ennaga promise ah pannatha nee unga amma mela ennakaga nee panna promise ah na life long kapathuvan di my dear alagi..... 
+        </b>
+      </p>
+      <p>
+        <b>
+          <i>
+            THANKS FOR EVERYTHING WHAT YOU HAVE DONE FOR ME RENE VARSA....
+          </i>
+        </b>
+      </p>
+      <div class="signature">
+        Forever yours,<br>
+        — Mr.Programmer 💘
+      </div>
+
+      <!-- <button onclick="toggleMusic()" style="margin-top: 20px;">🔊 Toggle Music</button> -->
+
+      <h2 id="happy">💘MY HAPPIEST MOMENT💘</h2>
+      <!-- Final photo -->
+      <img src="1753620267339.jpg" alt="Love Photo">
+
+      <button onclick="toggleMusic()" style="margin-top: 20px;margin-left:180px;">🔊 Toggle Music</button>
+    </div>
+  </div>
+
+  <!-- Background Love Song -->
+  <audio id="loveSong" src="Sita ramam climax emotional bgm ringtone  sita ramam sad bgm  blink ringtones.mp3" loop></audio>
+
+  <script>
+    let playerScore = 0;
+    let computerScore = 0;
+    let gameOver = false;
+    const secretPassword ="balaji"; // Set your password
+
+    function play(playerChoice) {
+      if (gameOver) return;
+
+      const choices = ['stone', 'paper', 'scissors'];
+      const computerChoice = choices[Math.floor(Math.random() * 3)];
+      let result = "";
+
+      if (playerChoice === computerChoice) {
+        result = `It's a draw! You both choose ${playerChoice}.`;
+      } else if (
+        (playerChoice === 'stone' && computerChoice === 'scissors') ||
+        (playerChoice === 'paper' && computerChoice === 'stone') ||
+        (playerChoice === 'scissors' && computerChoice === 'paper')
+      ) {
+        playerScore++;
+        result = `You win! ${playerChoice} beats ${computerChoice}.`;
+      } else {
+        computerScore++;
+        result = `You lose! ${computerChoice} beats ${playerChoice}.`;
+      }
+
+      document.getElementById("playerScore").textContent = playerScore;
+      document.getElementById("computerScore").textContent = computerScore;
+      document.getElementById("resultText").textContent = result;
+
+      if (playerScore === 5) {
+        gameOver = true;
+        showLogin();
+      } else if (computerScore === 3) {
+        gameOver = true;
+        askRetry();
+      }
+    }
+    function showLogin() {
+      document.getElementById("resultText").textContent = "🎉 You've won! Enter the password to see the secret 💖";
+      document.getElementById("loginBox").style.display = "block";
+      document.getElementById("choices").style.display = "none";
+    }
+
+    function askRetry() {
+      setTimeout(() => {
+        const retry = confirm("😢 The AI won! Want to try again?");
+        if (retry) {
+          resetGame();
+        } else {
+          document.getElementById("resultText").textContent = "Game over. Refresh to try again!";
+          document.getElementById("choices").style.display = "none";
+        }
+      }, 200);
+    }
+
+    function verifyLogin() {
+      const input = document.getElementById("password").value.trim();
+      const message = document.getElementById("loginMessage");
+
+      if (input.toLowerCase() === secretPassword.toLowerCase()) {
+        message.style.color = "green";
+        message.textContent = "✅ Correct password!";
+        showLetter();
+      } else {
+        message.style.color = "red";
+        message.textContent = "❌ Wrong password. Try again!";
+      }
+    }
+
+    function showLetter() {
+      document.getElementById("loveLetter").style.display = "block";
+      document.getElementById("loginBox").style.display = "none";
+
+      const song = document.getElementById("loveSong");
+      song.volume = 0.4;
+      song.play().catch(err => {
+        console.log("Autoplay blocked by browser. Play triggered on user interaction.");
+      });
+    }
+
+    function toggleMusic() {
+      const song = document.getElementById("loveSong");
+      if (song.paused) {
+        song.play();
+      } else {
+        song.pause();
+      }
+    }
+
+    function resetGame() {
+      playerScore = 0;
+      computerScore = 0;
+      gameOver = false;
+      document.getElementById("playerScore").textContent = "0";
+      document.getElementById("computerScore").textContent = "0";
+      document.getElementById("resultText").textContent = "Game reset. Try again!";
+      document.getElementById("choices").style.display = "block";
+      document.getElementById("loginBox").style.display = "none";
+      document.getElementById("loveLetter").style.display = "none";
+    }
+
+    // Optional: Enter key triggers login
+    document.getElementById("password").addEventListener("keyup", function(e) {
+      if (e.key === "Enter") {
+        verifyLogin();
+      }
+    });
+  </script>
+</body>
+</html>
